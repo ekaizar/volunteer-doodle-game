@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CleverDogs Scentwork: Fortress Obetz 2026 Volunteer Doodle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FAF6EE;
+            --cream-dark: #F1E9D8;
+            --indigo: #2D2654;
+            --gold: #F7B818;
+            --gold-dark: #D99B08;
+            --teal: #1F8E9D;
+            --coral: #E85D4A;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--cream);
+            color: var(--indigo);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .doodle-font {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        /* Doodle Card & Border Aesthetics */
+        .doodle-frame {
+            background-color: #FFFDF9;
+            border: 3.5px solid var(--indigo);
+            border-radius: 24px;
+            box-shadow: 0 8px 0 var(--indigo), 0 14px 28px rgba(45, 38, 84, 0.14);
+        }
+
+        .doodle-btn {
+            font-family: 'Fredoka', cursive, sans-serif;
+            border: 3px solid var(--indigo);
+            border-radius: 16px;
+            box-shadow: 0 4px 0 var(--indigo);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+            cursor: pointer;
+        }
+
+        .doodle-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--indigo);
+        }
+
+        .doodle-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--indigo);
+        }
+
+        .doodle-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* Scent Meter Animation */
+        @keyframes pulseAlert {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .alert-ready {
+            animation: pulseAlert 0.65s infinite ease-in-out;
+            background-color: var(--gold) !important;
+            color: var(--indigo) !important;
+        }
+
+        /* Canvas container responsive aspect */
+        #canvas-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            min-height: 340px;
+            max-height: 560px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 3px solid var(--indigo);
+            background: #F6EFE2;
+            touch-action: none;
+        }
+
+        @media (max-width: 640px) {
+            #canvas-wrapper {
+                aspect-ratio: 4 / 3.4;
+                min-height: 360px;
+            }
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: none;
+        }
+
+        /* Floating Toast Message */
+        #toast-banner {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-5">
+
+    <!-- Top Google Doodle Header -->
+    <header class="w-full max-w-4xl mb-3 flex flex-col sm:flex-row items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-3">
+            <!-- Mini Vector Badge of CleverDogs Checkered C & Crowned Dog -->
+            <svg width="52" height="52" viewBox="0 0 120 120" class="shrink-0 drop-shadow-sm" aria-label="CleverDogs Emblem">
+                <circle cx="60" cy="60" r="56" fill="#FFFDF9" stroke="#2D2654" stroke-width="5"/>
+                <!-- Checkered C arc -->
+                <defs>
+                    <pattern id="checkerPattern" width="14" height="14" patternUnits="userSpaceOnUse">
+                        <rect width="7" height="7" fill="#F7B818"/>
+                        <rect x="7" y="7" width="7" height="7" fill="#F7B818"/>
+                        <rect x="7" y="0" width="7" height="7" fill="#FFFDF9"/>
+                        <rect x="0" y="7" width="7" height="7" fill="#FFFDF9"/>
+                    </pattern>
+                </defs>
+                <path d="M 86 35 A 36 36 0 1 0 86 85 L 74 75 A 21 21 0 1 1 74 45 Z" fill="url(#checkerPattern)" stroke="#F7B818" stroke-width="2.5"/>
+                <!-- Crowned Seated Dog Silhouette -->
+                <g transform="translate(46, 30)">
+                    <!-- Crown -->
+                    <polygon points="8,10 5,2 12,6 16,0 20,6 27,2 24,10" fill="#F7B818" stroke="#2D2654" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- Dog Body -->
+                    <path d="M 10 13 L 22 15 L 27 21 L 21 23 L 22 36 L 26 53 L 29 56 L 18 56 L 16 42 L 10 47 L 13 56 L 3 56 C 1 48 4 38 11 30 L 10 13 Z" fill="#F7B818" stroke="#2D2654" stroke-width="1.5" stroke-linejoin="round"/>
+                </g>
+            </svg>
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#2D2654] leading-none">
+                        CleverDogs Scentwork
+                    </h1>
+                    <span class="bg-[#F7B818] text-[#2D2654] text-xs font-extrabold px-2.5 py-0.5 rounded-full border-2 border-[#2D2654] uppercase tracking-wider">
+                        Volunteer Doodle
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-[#1F8E9D] mt-0.5">
+                    Fortress Obetz 2026 • Volunteer Appreciation Trial
+                </p>
+            </div>
+        </div>
+
+        <!-- Audio & Quick Help Controls -->
+        <div class="flex items-center gap-2">
+            <button id="restart-top-btn" class="doodle-btn bg-[#F1E9D8] px-3 py-1.5 text-xs sm:text-sm font-bold text-[#2D2654] hidden">
+                ↻ Restart
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Card -->
+    <main class="w-full max-w-4xl doodle-frame p-3 sm:p-5 relative">
+
+        <!-- HUD Bar (Visible during gameplay) -->
+        <div id="hud-bar" class="hidden mb-3 flex flex-wrap items-center justify-between gap-2 bg-[#FAF6EE] border-2 border-[#2D2654] rounded-2xl px-3.5 py-2">
+            <!-- Round Indicator -->
+            <div class="flex items-center gap-2">
+                <span id="round-pill" class="bg-[#2D2654] text-[#F7B818] doodle-font text-xs sm:text-sm px-3 py-1 rounded-xl font-bold">
+                    Round 1/3: Containers
+                </span>
+                <span id="target-odor-label" class="text-xs sm:text-sm font-extrabold text-[#1F8E9D] hidden sm:inline">
+                    Target: Birch Odor
+                </span>
+            </div>
+
+            <!-- Timer & Found Tins -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1" title="Hidden Tins Found">
+                    <span id="tin-slot-1" class="w-5 h-5 rounded-full border-2 border-[#2D2654] bg-[#E5DEC9] inline-flex items-center justify-center text-[10px] font-bold">1</span>
+                    <span id="tin-slot-2" class="w-5 h-5 rounded-full border-2 border-[#2D2654] bg-[#E5DEC9] inline-flex items-center justify-center text-[10px] font-bold">2</span>
+                    <span id="tin-slot-3" class="w-5 h-5 rounded-full border-2 border-[#2D2654] bg-[#E5DEC9] inline-flex items-center justify-center text-[10px] font-bold">3</span>
+                </div>
+                <div class="bg-[#FFFDF9] border-2 border-[#2D2654] rounded-xl px-2.5 py-0.5 font-extrabold text-xs sm:text-sm tabular-nums">
+                    ⏱ <span id="timer-display">0.0s</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Canvas Container -->
+        <div id="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- Floating Toast Feedback inside canvas -->
+            <div id="toast-banner" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 bg-[#2D2654] text-[#FFFDF9] border-2 border-[#F7B818] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-lg opacity-0 -translate-y-2 whitespace-nowrap z-20">
+                Sniffing around...
+            </div>
+
+            <!-- START SCREEN OVERLAY -->
+            <div id="start-overlay" class="absolute inset-0 bg-[#FAF6EE]/95 flex flex-col items-center justify-center p-4 sm:p-6 text-center z-30 overflow-y-auto">
+                <!-- Doodle Emblem Illustration -->
+                <div class="mb-2">
+                    <svg width="160" height="128" viewBox="0 0 260 205" class="mx-auto">
+                        <!-- Top Curved Text -->
+                        <defs>
+                            <path id="topArc" d="M 24,105 A 106,88 0 0,1 236,105" />
+                            <path id="botArc" d="M 32,126 A 102,82 0 0,0 228,126" />
+                            <pattern id="heroChecker" width="18" height="18" patternUnits="userSpaceOnUse">
+                                <rect width="9" height="9" fill="#F7B818"/>
+                                <rect x="9" y="9" width="9" height="9" fill="#F7B818"/>
+                                <rect x="9" y="0" width="9" height="9" fill="#FFFDF9"/>
+                                <rect x="0" y="9" width="9" height="9" fill="#FFFDF9"/>
+                            </pattern>
+                        </defs>
+                        <text fill="#F7B818" stroke="#2D2654" stroke-width="0.8" font-family="Fredoka, sans-serif" font-weight="700" font-size="18.5" letter-spacing="1.5">
+                            <textPath href="#topArc" startOffset="50%" text-anchor="middle">CLEVERDOGS SCENTWORK</textPath>
+                        </text>
+                        <text fill="#F7B818" stroke="#2D2654" stroke-width="0.8" font-family="Fredoka, sans-serif" font-weight="700" font-size="18.5" letter-spacing="2">
+                            <textPath href="#botArc" startOffset="50%" text-anchor="middle">FORTRESS OBETZ</textPath>
+                        </text>
+                        <!-- 20 and 26 -->
+                        <text x="58" y="114" fill="#F7B818" stroke="#2D2654" stroke-width="0.9" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" text-anchor="middle">20</text>
+                        <text x="202" y="114" fill="#F7B818" stroke="#2D2654" stroke-width="0.9" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" text-anchor="middle">26</text>
+
+                        <!-- Checkered C -->
+                        <path d="M 164 66 A 46 46 0 1 0 164 140 L 149 127 A 27 27 0 1 1 149 79 Z" fill="url(#heroChecker)" stroke="#2D2654" stroke-width="2.5" stroke-linejoin="round"/>
+
+                        <!-- Crowned Golden Dog -->
+                        <g transform="translate(113, 56)">
+                            <polygon points="11,14 7,3 16,8 21,0 26,8 35,3 31,14" fill="#F7B818" stroke="#2D2654" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M 13 18 L 28 20 L 35 28 L 27 31 L 28 47 L 34 70 L 38 74 L 23 74 L 20 55 L 13 62 L 17 74 L 3 74 C 0 63 5 49 14 39 L 13 18 Z" fill="#F7B818" stroke="#2D2654" stroke-width="2" stroke-linejoin="round"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#2D2654] mb-1">
+                    Volunteer Nosework Challenge!
+                </h2>
+                <p class="text-xs sm:text-sm text-[#2D2654]/85 max-w-md mb-4 font-medium leading-relaxed">
+                    Thank you for making our inaugural <strong>Fortress Obetz</strong> trial unforgettable! Help our crowned CleverDog sniff out <strong>3 hidden scent tins</strong> across the trial grounds.
+                </p>
+
+                <div class="grid grid-cols-3 gap-2 max-w-md w-full mb-5 text-left">
+                    <div class="bg-[#FFFDF9] border-2 border-[#2D2654] rounded-xl p-2">
+                        <div class="text-base mb-0.5">🐕 <strong>1. Search</strong></div>
+                        <p class="text-[11px] leading-tight text-[#2D2654]/80">Move your mouse, touch, or use arrow keys to guide the dog around the ring!</p>
+                    </div>
+                    <div class="bg-[#FFFDF9] border-2 border-[#2D2654] rounded-xl p-2">
+                        <div class="text-base mb-0.5">✨ <strong>2. Source</strong></div>
+                        <p class="text-[11px] leading-tight text-[#2D2654]/80">Watch the dog's tail wag faster &amp; wider as you get closer to the hide!</p>
+                    </div>
+                    <div class="bg-[#FFFDF9] border-2 border-[#2D2654] rounded-xl p-2">
+                        <div class="text-base mb-0.5">🐾 <strong>3. Alert!</strong></div>
+                        <p class="text-[11px] leading-tight text-[#2D2654]/80">Tap the object, hit <strong>Space</strong>, or press <strong>CALL ALERT!</strong></p>
+                    </div>
+                </div>
+
+                <button id="start-game-btn" class="doodle-btn bg-[#F7B818] hover:bg-[#ffc633] text-[#2D2654] text-lg sm:text-xl font-bold px-8 py-3 flex items-center gap-2">
+                    <span>Start Search</span>
+                    <span>🐾</span>
+                </button>
+            </div>
+
+            <!-- ROUND COMPLETE INTERSTITIAL OVERLAY -->
+            <div id="round-overlay" class="hidden absolute inset-0 bg-[#2D2654]/85 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center z-30">
+                <div class="bg-[#FFFDF9] border-4 border-[#2D2654] rounded-3xl p-5 sm:p-6 max-w-sm w-full shadow-2xl">
+                    <div class="inline-block bg-[#1F8E9D] text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border-2 border-[#2D2654] mb-2">
+                        Alert Confirmed!
+                    </div>
+                    <h3 id="round-found-title" class="text-2xl font-bold text-[#2D2654] mb-1">
+                        FOUND! Birch Odor
+                    </h3>
+                    <p id="round-volunteer-shoutout" class="text-xs sm:text-sm text-[#2D2654]/85 font-medium mb-4 leading-relaxed">
+                        Shout-out to our Judge's Stewards &amp; Gate Stewards for guiding teams to the start of every search!
+                    </p>
+                    <button id="next-round-btn" class="doodle-btn bg-[#F7B818] text-[#2D2654] font-bold text-base px-6 py-2.5 w-full">
+                        Next Search Area →
+                    </button>
+                </div>
+            </div>
+
+            <!-- END-OF-GAME VOLUNTEER THANK YOU CERTIFICATE OVERLAY -->
+            <div id="end-overlay" class="hidden absolute inset-0 bg-[#FAF6EE] flex flex-col items-center justify-center p-3 sm:p-5 text-center z-30 overflow-y-auto">
+                <div class="bg-[#FFFDF9] border-4 border-[#2D2654] rounded-3xl p-4 sm:p-6 max-w-lg w-full relative shadow-lg">
+                    <!-- Corner Paw Accents -->
+                    <span class="absolute top-2.5 left-3 text-lg opacity-80">🐾</span>
+                    <span class="absolute top-2.5 right-3 text-lg opacity-80">🐾</span>
+
+                    <div class="inline-block bg-[#F7B818] text-[#2D2654] text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full border-2 border-[#2D2654] mb-1.5">
+                        Found! Official Volunteer Certificate
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#2D2654] leading-tight">
+                        THANK YOU, VOLUNTEERS!
+                    </h2>
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-[#1F8E9D] mb-3">
+                        CleverDogs Scentwork • Fortress Obetz 2026
+                    </p>
+
+                    <!-- Score & Rank Pill Box -->
+                    <div class="bg-[#FAF6EE] border-2 border-[#2D2654] rounded-2xl p-3 mb-3 flex items-center justify-around gap-2">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-[#2D2654]/70">Total Search Time</div>
+                            <div id="final-time-text" class="doodle-font text-xl sm:text-2xl font-bold text-[#2D2654]">28.4s</div>
+                        </div>
+                        <div class="h-8 w-0.5 bg-[#2D2654]/20"></div>
+                        <div>
+                            <div class="text-[11px] font-bold uppercase text-[#2D2654]/70">Volunteer Title</div>
+                            <div id="final-rank-text" class="doodle-font text-base sm:text-lg font-bold text-[#1F8E9D]">Super Star</div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-[#2D2654] font-medium leading-relaxed mb-4 px-1">
+                        We couldn't have done it without you! From early morning setup in the winter chill to timing runs, recording everything in the score room, and giving search instructions in the rain—thank you for making CleverDogs' inaugural Fortress Obetz trial truly unforgettable.
+                    </p>
+
+                    <div class="flex justify-center">
+                        <button id="play-again-btn" class="doodle-btn bg-[#F7B818] text-[#2D2654] font-bold text-sm sm:text-base px-8 py-2.5 flex items-center justify-center gap-1.5">
+                            <span>↻</span>
+                            <span>Play Again</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Action Bar (Call Alert Button + Controls Hint) -->
+        <div id="bottom-controls" class="hidden mt-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm font-semibold text-[#2D2654]/80 flex items-center gap-2">
+                <span class="bg-[#F1E9D8] border border-[#2D2654] rounded-lg px-2 py-0.5 font-bold text-xs">Tip</span>
+                <span id="hint-text">Watch the dog's tail wag faster to find the source!</span>
+            </div>
+
+            <button id="alert-action-btn" class="doodle-btn bg-[#FFFDF9] text-[#2D2654] font-bold text-sm sm:text-base px-6 py-2.5 flex items-center gap-2 ml-auto">
+                <span>🐾</span>
+                <span>CALL "ALERT!"</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="mt-3 text-center text-xs font-semibold text-[#2D2654]/65">
+        Crafted with gratitude for the CleverDogs Scentwork Volunteer Team • Fortress Obetz 2026
+    </footer>
+
+    <script>
+        /**
+         * CleverDogs Scentwork: Fortress Obetz 2026 Volunteer Doodle Game
+         * Self-contained HTML5 Canvas Interactive Mini-Game (Silent Mode)
+         */
+
+        // --- GAME ROUNDS DATA ---
+        const ROUNDS = [
+            {
+                id: 1,
+                title: "Round 1/3: Containers",
+                odorName: "Birch Odor",
+                hint: "Check the cardboard scent boxes and luggage carefully!",
+                shoutout: "Shout-out to our Judge's Stewards & Gate Stewards for guiding teams to the start of every search without missing a beat!",
+                props: [
+                    { id: 'box1', type: 'box_open', x: 0.20, y: 0.34, label: 'Cardboard Box #1', isTarget: false, distractionMsg: 'Empty box! Only a crinkled packing slip inside.' },
+                    { id: 'suitcase1', type: 'suitcase_purple', x: 0.44, y: 0.28, label: 'Rolling Suitcase', isTarget: false, distractionMsg: 'Just an empty competitor suitcase—keep sniffing!' },
+                    { id: 'box2', type: 'box_closed', x: 0.74, y: 0.33, label: 'Cardboard Box #2', isTarget: false, distractionMsg: 'Clean box—nothing hidden here!' },
+                    { id: 'thermos', type: 'coffee_thermos', x: 0.25, y: 0.72, label: "Volunteer's Hot Coffee", isTarget: false, distractionMsg: "Distraction! That's a volunteer's peppermint mocha—keep searching!" },
+                    { id: 'box3', type: 'box_closed', x: 0.54, y: 0.72, label: 'Cardboard Box #3', isTarget: false, distractionMsg: 'Just fresh cardboard scent here!' },
+                    { id: 'cone1', type: 'cone', x: 0.80, y: 0.70, label: 'Start Line Cone', isTarget: false, distractionMsg: 'Boundary cone—keep searching the area!' }
+                ]
+            },
+            {
+                id: 2,
+                title: "Round 2/3: Volunteer Gear",
+                odorName: "Anise Odor",
+                hint: "Search near the volunteer clipboards, high-vis vests, and gear bins!",
+                shoutout: "Shout-out to our Score Runners, Timers & Score Room Assistant who kept records accurate and on schedule!",
+                props: [
+                    { id: 'clipboard', type: 'clipboard', x: 0.22, y: 0.32, label: 'Volunteer Clipboard', isTarget: false, distractionMsg: 'Just clean score sheets and a lucky CleverDogs pen!' },
+                    { id: 'vest', type: 'highvis_vest', x: 0.52, y: 0.28, label: 'High-Vis Steward Vest', isTarget: false, distractionMsg: 'Smells like hard work and hand-warmers, not Anise!' },
+                    { id: 'treatbin', type: 'treat_bin', x: 0.80, y: 0.35, label: 'Dog Biscuit Bin', isTarget: false, distractionMsg: 'Whoa, tasty dog biscuits! Resist the temptation and find the Anise!' },
+                    { id: 'gearbag', type: 'gear_bag', x: 0.28, y: 0.73, label: 'Trial Canvas Tote', isTarget: false, distractionMsg: 'Spare trial supplies inside—keep searching!' },
+                    { id: 'leash', type: 'leash_coil', x: 0.68, y: 0.73, label: 'Coiled Slip Lead', isTarget: false, distractionMsg: 'Spare leash at the staging table—keep sniffing!' }
+                ]
+            },
+            {
+                id: 3,
+                title: "Round 3/3: Fortress Obetz",
+                odorName: "Clove Odor",
+                hint: "Final hide! Search the exterior Fortress Obetz barricades & winter greenery!",
+                shoutout: "Shout-out to our Parking Wranglers, Exit Stewards & Videographers for braving the weather at Fortress Obetz!",
+                props: [
+                    { id: 'sign', type: 'obetz_sign', x: 0.22, y: 0.31, label: 'Fortress Obetz Sign', isTarget: false, distractionMsg: 'Festive winter sign—great photo op, no hide here!' },
+                    { id: 'barricade', type: 'barricade', x: 0.53, y: 0.30, label: 'Ring Barricade', isTarget: false, distractionMsg: 'Crisp winter air blowing through the barricade!' },
+                    { id: 'pine_crate', type: 'winter_crate', x: 0.78, y: 0.68, label: 'Winter Pine & Gear Crate', isTarget: false, distractionMsg: 'Fresh evergreen boughs—keep sniffing for Clove!' },
+                    { id: 'cone_pair', type: 'cone', x: 0.26, y: 0.72, label: 'Exterior Boundary Cone', isTarget: false, distractionMsg: 'Cold plastic cone—keep checking the area!' },
+                    { id: 'flag_marker', type: 'teal_flag', x: 0.52, y: 0.70, label: 'Search Area Flag', isTarget: false, distractionMsg: 'Start-line flag! Keep sniffing around the objects!' }
+                ]
+            }
+        ];
+
+        // --- GAME STATE & DOM ELEMENTS ---
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasWrapper = document.getElementById('canvas-wrapper');
+
+        const startOverlay = document.getElementById('start-overlay');
+        const roundOverlay = document.getElementById('round-overlay');
+        const endOverlay = document.getElementById('end-overlay');
+        const hudBar = document.getElementById('hud-bar');
+        const bottomControls = document.getElementById('bottom-controls');
+        const restartTopBtn = document.getElementById('restart-top-btn');
+        const toastBanner = document.getElementById('toast-banner');
+
+        const roundPill = document.getElementById('round-pill');
+        const targetOdorLabel = document.getElementById('target-odor-label');
+        const timerDisplay = document.getElementById('timer-display');
+        const alertActionBtn = document.getElementById('alert-action-btn');
+        const hintText = document.getElementById('hint-text');
+
+        let canvasW = 800;
+        let canvasH = 500;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const state = {
+            screen: 'start', // 'start' | 'playing' | 'round_complete' | 'end'
+            roundIndex: 0,
+            startTime: 0,
+            pausedTimeAccum: 0,
+            pauseStart: 0,
+            elapsedSeconds: 0,
+            dog: {
+                x: 400,
+                y: 260,
+                targetX: 400,
+                targetY: 260,
+                facing: 1, // 1 right, -1 left
+                walkCycle: 0,
+                wagPhase: 0,
+                sniffIntensity: 0, // 0 to 1
+                alertAnim: 0,
+                headTilt: 0
+            },
+            keys: {},
+            foundTinPos: null,
+            confetti: [],
+            toastTimeout: null,
+            lastFrameTime: performance.now()
+        };
+
+        // --- CANVAS SIZING ---
+        function resizeCanvas() {
+            const rect = canvasWrapper.getBoundingClientRect();
+            canvasW = rect.width;
+            canvasH = rect.height;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(canvasW * dpr);
+            canvas.height = Math.round(canvasH * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (state.screen === 'start') {
+                state.dog.x = canvasW * 0.5;
+                state.dog.y = canvasH * 0.55;
+                state.dog.targetX = state.dog.x;
+                state.dog.targetY = state.dog.y;
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // --- TOAST HELPER ---
+        function showToast(msg, duration = 2200) {
+            toastBanner.textContent = msg;
+            toastBanner.style.opacity = '1';
+            toastBanner.style.transform = 'translate(-50%, 0)';
+            clearTimeout(state.toastTimeout);
+            state.toastTimeout = setTimeout(() => {
+                toastBanner.style.opacity = '0';
+                toastBanner.style.transform = 'translate(-50%, -8px)';
+            }, duration);
+        }
+
+        // --- GAME FLOW FUNCTIONS ---
+        function randomizeHides() {
+            ROUNDS.forEach(round => {
+                round.props.forEach(prop => {
+                    prop.isTarget = false;
+                });
+                const randomIndex = Math.floor(Math.random() * round.props.length);
+                round.props[randomIndex].isTarget = true;
+            });
+        }
+
+        function startGame() {
+            randomizeHides();
+            state.startTime = performance.now();
+            state.pausedTimeAccum = 0;
+            state.elapsedSeconds = 0;
+            state.confetti = [];
+
+            // Reset tin slots
+            for (let i = 1; i <= 3; i++) {
+                const slot = document.getElementById(`tin-slot-${i}`);
+                slot.style.backgroundColor = '#E5DEC9';
+                slot.style.color = '#2D2654';
+                slot.textContent = i;
+            }
+
+            startOverlay.classList.add('hidden');
+            endOverlay.classList.add('hidden');
+            hudBar.classList.remove('hidden');
+            bottomControls.classList.remove('hidden');
+            restartTopBtn.classList.remove('hidden');
+
+            loadRound(0);
+        }
+
+        function loadRound(index) {
+            state.roundIndex = index;
+            state.screen = 'playing';
+            state.foundTinPos = null;
+            state.dog.alertAnim = 0;
+            state.dog.headTilt = 0;
+            state.dog.x = canvasW * 0.5;
+            state.dog.y = canvasH * 0.52;
+            state.dog.targetX = state.dog.x;
+            state.dog.targetY = state.dog.y;
+
+            const round = ROUNDS[index];
+            roundPill.textContent = round.title;
+            targetOdorLabel.textContent = `Target: ${round.odorName}`;
+            hintText.textContent = round.hint;
+
+            roundOverlay.classList.add('hidden');
+            alertActionBtn.classList.remove('alert-ready');
+            showToast(`Find the hidden ${round.odorName}!`, 2400);
+        }
+
+        function triggerAlertCheck() {
+            if (state.screen !== 'playing') return;
+
+            const round = ROUNDS[state.roundIndex];
+            const targetProp = round.props.find(p => p.isTarget);
+            const tx = targetProp.x * canvasW;
+            const ty = targetProp.y * canvasH;
+            const dist = Math.hypot(state.dog.x - tx, state.dog.y - ty);
+
+            // Generous alert radius so players feel responsive and rewarded
+            const alertRadius = Math.min(canvasW, canvasH) * 0.165;
+
+            if (dist <= alertRadius) {
+                // SUCCESSFUL ALERT!
+                state.screen = 'round_complete';
+                state.pauseStart = performance.now();
+                state.dog.alertAnim = 1;
+                state.foundTinPos = { x: tx, y: ty + 18 };
+
+                // Update tin slot badge
+                const slot = document.getElementById(`tin-slot-${state.roundIndex + 1}`);
+                slot.style.backgroundColor = '#F7B818';
+                slot.style.color = '#2D2654';
+                slot.textContent = '✓';
+
+                // Spawn celebratory confetti
+                spawnConfetti(tx, ty);
+
+                // Show round completion modal
+                setTimeout(() => {
+                    document.getElementById('round-found-title').textContent = `FOUND! ${round.odorName}`;
+                    document.getElementById('round-volunteer-shoutout').textContent = round.shoutout;
+                    const nextBtn = document.getElementById('next-round-btn');
+                    nextBtn.textContent = state.roundIndex < ROUNDS.length - 1
+                        ? 'Next Search Area →'
+                        : 'Claim Volunteer Certificate 🏆';
+                    roundOverlay.classList.remove('hidden');
+                }, 650);
+            } else {
+                // Check if near a distraction prop for a fun message
+                let nearestDistraction = null;
+                let minD = alertRadius * 1.15;
+                for (const p of round.props) {
+                    if (p.isTarget) continue;
+                    const d = Math.hypot(state.dog.x - p.x * canvasW, state.dog.y - p.y * canvasH);
+                    if (d < minD) {
+                        minD = d;
+                        nearestDistraction = p;
+                    }
+                }
+
+                state.dog.headTilt = 1;
+                if (nearestDistraction) {
+                    showToast(nearestDistraction.distractionMsg, 2600);
+                } else {
+                    showToast("No odor right here—watch the dog's wagging tail!", 2000);
+                }
+            }
+        }
+
+        function finishGame() {
+            state.screen = 'end';
+
+            hudBar.classList.add('hidden');
+            bottomControls.classList.add('hidden');
+            roundOverlay.classList.add('hidden');
+
+            const finalTimeStr = `${state.elapsedSeconds.toFixed(1)}s`;
+            document.getElementById('final-time-text').textContent = finalTimeStr;
+            document.getElementById('final-rank-text').textContent = 'Super Star';
+
+            endOverlay.classList.remove('hidden');
+        }
+
+        // --- CONFETTI PARTICLES ---
+        function spawnConfetti(cx, cy) {
+            const colors = ['#F7B818', '#2D2654', '#1F8E9D', '#E85D4A', '#FFFDF9'];
+            for (let i = 0; i < 42; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 110 + Math.random() * 240;
+                state.confetti.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 120,
+                    size: 5 + Math.random() * 6,
+                    color: colors[i % colors.length],
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 10,
+                    life: 1.4 + Math.random() * 0.6
+                });
+            }
+        }
+
+        // --- INPUT HANDLING (MOUSE, TOUCH & KEYBOARD) ---
+        function getCanvasCoords(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: Math.max(24, Math.min(canvasW - 24, clientX - rect.left)),
+                y: Math.max(36, Math.min(canvasH - 24, clientY - rect.top))
+            };
+        }
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (state.screen !== 'playing') return;
+            const pos = getCanvasCoords(e.clientX, e.clientY);
+            state.dog.targetX = pos.x;
+            state.dog.targetY = pos.y;
+        });
+
+        canvas.addEventListener('click', (e) => {
+            if (state.screen !== 'playing') return;
+            const pos = getCanvasCoords(e.clientX, e.clientY);
+            state.dog.targetX = pos.x;
+            state.dog.targetY = pos.y;
+            triggerAlertCheck();
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            if (state.screen !== 'playing') return;
+            e.preventDefault();
+            const touch = e.touches[0];
+            const pos = getCanvasCoords(touch.clientX, touch.clientY);
+            state.dog.targetX = pos.x;
+            state.dog.targetY = pos.y;
+        }, { passive: false });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (state.screen !== 'playing') return;
+            e.preventDefault();
+            const touch = e.touches[0];
+            const pos = getCanvasCoords(touch.clientX, touch.clientY);
+            state.dog.targetX = pos.x;
+            state.dog.targetY = pos.y;
+        }, { passive: false });
+
+        window.addEventListener('keydown', (e) => {
+            state.keys[e.key.toLowerCase()] = true;
+            if (e.code === 'Space' && state.screen === 'playing') {
+                e.preventDefault();
+                triggerAlertCheck();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            state.keys[e.key.toLowerCase()] = false;
+        });
+
+        // --- UI BUTTON LISTENERS ---
+        document.getElementById('start-game-btn').addEventListener('click', startGame);
+        document.getElementById('play-again-btn').addEventListener('click', startGame);
+        restartTopBtn.addEventListener('click', startGame);
+        alertActionBtn.addEventListener('click', triggerAlertCheck);
+
+        document.getElementById('next-round-btn').addEventListener('click', () => {
+            state.pausedTimeAccum += performance.now() - state.pauseStart;
+            if (state.roundIndex < ROUNDS.length - 1) {
+                loadRound(state.roundIndex + 1);
+            } else {
+                finishGame();
+            }
+        });
+
+        // --- DRAWING HELPERS ---
+        function drawBackgroundFloor() {
+            // Warm parchment floor
+            ctx.fillStyle = '#F6EFE2';
+            ctx.fillRect(0, 0, canvasW, canvasH);
+
+            // Subtle search-ring boundary dashed border
+            ctx.save();
+            ctx.strokeStyle = 'rgba(45, 38, 84, 0.16)';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([10, 8]);
+            ctx.strokeRect(16, 16, canvasW - 32, canvasH - 32);
+            ctx.restore();
+
+            // Center watermark of the CleverDogs Checkered C emblem
+            ctx.save();
+            ctx.translate(canvasW * 0.5, canvasH * 0.5);
+            ctx.globalAlpha = 0.08;
+            ctx.strokeStyle = '#2D2654';
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.arc(0, 0, Math.min(canvasW, canvasH) * 0.24, -0.65, 0.65, true);
+            ctx.stroke();
+
+            ctx.fillStyle = '#2D2654';
+            ctx.font = '700 16px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('CLEVERDOGS • FORTRESS OBETZ 2026', 0, Math.min(canvasW, canvasH) * 0.31);
+            ctx.restore();
+        }
+
+        function drawProp(prop) {
+            const x = prop.x * canvasW;
+            const y = prop.y * canvasH;
+
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Ground shadow
+            ctx.fillStyle = 'rgba(45, 38, 84, 0.12)';
+            ctx.beginPath();
+            ctx.ellipse(0, 24, 34, 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#2D2654';
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+
+            switch (prop.type) {
+                case 'box_open': {
+                    // Cardboard box body
+                    ctx.fillStyle = '#D9A76A';
+                    ctx.fillRect(-26, -10, 52, 32);
+                    ctx.strokeRect(-26, -10, 52, 32);
+                    // Inner dark opening
+                    ctx.fillStyle = '#7C5732';
+                    ctx.beginPath();
+                    ctx.moveTo(-26, -10);
+                    ctx.lineTo(-14, -20);
+                    ctx.lineTo(34, -20);
+                    ctx.lineTo(26, -10);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    // Front flap
+                    ctx.fillStyle = '#E8BE88';
+                    ctx.beginPath();
+                    ctx.moveTo(-26, -10);
+                    ctx.lineTo(-20, 2);
+                    ctx.lineTo(20, 2);
+                    ctx.lineTo(26, -10);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                }
+                case 'box_closed': {
+                    ctx.fillStyle = '#DFB074';
+                    ctx.fillRect(-25, -14, 50, 36);
+                    ctx.strokeRect(-25, -14, 50, 36);
+                    // Top lid
+                    ctx.fillStyle = '#ECC592';
+                    ctx.beginPath();
+                    ctx.moveTo(-25, -14);
+                    ctx.lineTo(-15, -24);
+                    ctx.lineTo(33, -24);
+                    ctx.lineTo(25, -14);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    // Packing tape
+                    ctx.fillStyle = '#F7B818';
+                    ctx.fillRect(-5, -14, 10, 14);
+                    ctx.strokeRect(-5, -14, 10, 14);
+                    break;
+                }
+                case 'suitcase_purple': {
+                    // Handle
+                    ctx.beginPath();
+                    ctx.moveTo(-10, -24);
+                    ctx.lineTo(-10, -34);
+                    ctx.lineTo(10, -34);
+                    ctx.lineTo(10, -24);
+                    ctx.stroke();
+                    // Body
+                    ctx.fillStyle = '#53498E';
+                    ctx.beginPath();
+                    ctx.roundRect(-22, -24, 44, 46, 8);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Gold tag
+                    ctx.fillStyle = '#F7B818';
+                    ctx.fillRect(-14, -14, 10, 14);
+                    ctx.strokeRect(-14, -14, 10, 14);
+                    break;
+                }
+                case 'coffee_thermos': {
+                    ctx.fillStyle = '#1F8E9D';
+                    ctx.beginPath();
+                    ctx.roundRect(-13, -18, 26, 40, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Lid
+                    ctx.fillStyle = '#2D2654';
+                    ctx.fillRect(-15, -24, 30, 8);
+                    // Gold band
+                    ctx.fillStyle = '#F7B818';
+                    ctx.fillRect(-13, -4, 26, 10);
+                    ctx.strokeRect(-13, -4, 26, 10);
+                    break;
+                }
+                case 'cone': {
+                    ctx.fillStyle = '#E85D4A';
+                    ctx.beginPath();
+                    ctx.moveTo(-18, 20);
+                    ctx.lineTo(-5, -24);
+                    ctx.lineTo(5, -24);
+                    ctx.lineTo(18, 20);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    // White reflective stripe
+                    ctx.fillStyle = '#FFFDF9';
+                    ctx.beginPath();
+                    ctx.moveTo(-12, 2);
+                    ctx.lineTo(-8, -10);
+                    ctx.lineTo(8, -10);
+                    ctx.lineTo(12, 2);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    // Base
+                    ctx.fillStyle = '#E85D4A';
+                    ctx.fillRect(-22, 18, 44, 6);
+                    ctx.strokeRect(-22, 18, 44, 6);
+                    break;
+                }
+                case 'clipboard': {
+                    ctx.fillStyle = '#C9965B';
+                    ctx.beginPath();
+                    ctx.roundRect(-20, -22, 40, 46, 5);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Paper
+                    ctx.fillStyle = '#FFFDF9';
+                    ctx.fillRect(-15, -15, 30, 34);
+                    ctx.strokeRect(-15, -15, 30, 34);
+                    // Metal clip
+                    ctx.fillStyle = '#9AA5B4';
+                    ctx.fillRect(-9, -26, 18, 8);
+                    ctx.strokeRect(-9, -26, 18, 8);
+                    // Check lines
+                    ctx.strokeStyle = '#1F8E9D';
+                    ctx.beginPath();
+                    ctx.moveTo(-9, -6); ctx.lineTo(9, -6);
+                    ctx.moveTo(-9, 2); ctx.lineTo(9, 2);
+                    ctx.moveTo(-9, 10); ctx.lineTo(5, 10);
+                    ctx.stroke();
+                    break;
+                }
+                case 'highvis_vest': {
+                    ctx.fillStyle = '#F7B818';
+                    ctx.beginPath();
+                    ctx.moveTo(-22, -20);
+                    ctx.lineTo(-10, -24);
+                    ctx.lineTo(0, -12);
+                    ctx.lineTo(10, -24);
+                    ctx.lineTo(22, -20);
+                    ctx.lineTo(26, 20);
+                    ctx.lineTo(-26, 20);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    // Reflective stripes
+                    ctx.fillStyle = '#E2E8F0';
+                    ctx.fillRect(-24, 2, 48, 6);
+                    ctx.strokeRect(-24, 2, 48, 6);
+                    break;
+                }
+                case 'treat_bin': {
+                    ctx.fillStyle = 'rgba(31, 142, 157, 0.25)';
+                    ctx.beginPath();
+                    ctx.roundRect(-26, -14, 52, 36, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Biscuits inside
+                    ctx.fillStyle = '#D9A76A';
+                    ctx.beginPath();
+                    ctx.ellipse(-8, 6, 10, 5, 0.2, 0, Math.PI * 2);
+                    ctx.ellipse(9, 8, 10, 5, -0.3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Lid
+                    ctx.fillStyle = '#1F8E9D';
+                    ctx.fillRect(-28, -20, 56, 8);
+                    ctx.strokeRect(-28, -20, 56, 8);
+                    break;
+                }
+                case 'gear_bag': {
+                    ctx.fillStyle = '#D6A168';
+                    ctx.beginPath();
+                    ctx.roundRect(-24, -14, 48, 36, 8);
+                    ctx.fill();
+                    ctx.stroke();
+                    // Straps
+                    ctx.beginPath();
+                    ctx.arc(0, -14, 12, Math.PI, 0);
+                    ctx.stroke();
+                    break;
+                }
+                case 'leash_coil': {
+                    ctx.strokeStyle = '#2D2654';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 4, 22, 12, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.strokeStyle = '#1F8E9D';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 4, 22, 12, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    break;
+                }
+                case 'obetz_sign': {
+                    // Post
+                    ctx.fillStyle = '#8C6239';
+                    ctx.fillRect(-4, 0, 8, 24);
+                    ctx.strokeRect(-4, 0, 8, 24);
+                    // Signboard
+                    ctx.fillStyle = '#FFFDF9';
+                    ctx.beginPath();
+                    ctx.roundRect(-32, -28, 64, 32, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#2D2654';
+                    ctx.font = '700 9px Fredoka, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('FORTRESS', 0, -15);
+                    ctx.fillText('OBETZ 2026', 0, -4);
+                    break;
+                }
+                case 'barricade': {
+                    ctx.strokeStyle = '#2D2654';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(-30, -18, 60, 36);
+                    ctx.fillStyle = '#F7B818';
+                    ctx.fillRect(-30, -18, 60, 10);
+                    ctx.strokeRect(-30, -18, 60, 10);
+                    for (let bx = -20; bx <= 20; bx += 10) {
+                        ctx.beginPath();
+                        ctx.moveTo(bx, -8);
+                        ctx.lineTo(bx, 18);
+                        ctx.stroke();
+                    }
+                    break;
+                }
+                case 'winter_crate': {
+                    ctx.fillStyle = '#C9965B';
+                    ctx.fillRect(-26, -12, 52, 34);
+                    ctx.strokeRect(-26, -12, 52, 34);
+                    // Evergreen sprigs
+                    ctx.fillStyle = '#1F8E9D';
+                    ctx.beginPath();
+                    ctx.arc(-12, -16, 10, 0, Math.PI * 2);
+                    ctx.arc(4, -18, 11, 0, Math.PI * 2);
+                    ctx.arc(16, -14, 9, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                }
+                case 'teal_flag': {
+                    ctx.beginPath();
+                    ctx.moveTo(-10, 22);
+                    ctx.lineTo(-10, -26);
+                    ctx.stroke();
+                    ctx.fillStyle = '#1F8E9D';
+                    ctx.beginPath();
+                    ctx.moveTo(-10, -26);
+                    ctx.lineTo(22, -17);
+                    ctx.lineTo(-10, -8);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    break;
+                }
+            }
+
+            // Label pill below prop
+            ctx.fillStyle = 'rgba(255, 253, 249, 0.9)';
+            ctx.strokeStyle = 'rgba(45, 38, 84, 0.35)';
+            ctx.lineWidth = 1.5;
+            const textW = ctx.measureText(prop.label).width || 70;
+            ctx.beginPath();
+            ctx.roundRect(-textW * 0.5 - 8, 28, textW + 16, 18, 9);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#2D2654';
+            ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(prop.label, 0, 40);
+
+            ctx.restore();
+        }
+
+        function drawRevealedTin(pos) {
+            if (!pos) return;
+            ctx.save();
+            ctx.translate(pos.x, pos.y);
+
+            // Radiant golden halo
+            ctx.fillStyle = 'rgba(247, 184, 24, 0.35)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Metal odor tin
+            ctx.fillStyle = '#CBD5E1';
+            ctx.strokeStyle = '#2D2654';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.ellipse(0, 4, 15, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#F8FAFC';
+            ctx.beginPath();
+            ctx.ellipse(0, -1, 15, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Scent holes on lid
+            ctx.fillStyle = '#2D2654';
+            [[-5, -2], [0, -3], [5, -2], [-3, 1], [3, 1]].forEach(([hx, hy]) => {
+                ctx.beginPath();
+                ctx.arc(hx, hy, 1.3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.restore();
+        }
+
+        function drawDog() {
+            const d = state.dog;
+            ctx.save();
+            ctx.translate(d.x, d.y);
+
+            // Ground shadow
+            ctx.fillStyle = 'rgba(45, 38, 84, 0.18)';
+            ctx.beginPath();
+            ctx.ellipse(0, 24, 24, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Flip horizontally based on movement direction
+            ctx.scale(d.facing, 1);
+
+            const bob = Math.abs(Math.sin(d.walkCycle)) * 3.5;
+            const wagAngle = Math.sin(d.wagPhase) * (0.28 + d.sniffIntensity * 0.55);
+
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#2D2654';
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+
+            // Wagging Tail
+            ctx.save();
+            ctx.translate(-18, 2 - bob);
+            ctx.rotate(wagAngle - 0.35);
+            ctx.fillStyle = '#F7B818';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(-14, -14, -18, -22);
+            ctx.quadraticCurveTo(-8, -16, -2, -4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Legs
+            const legSwing = Math.sin(d.walkCycle) * 5;
+            ctx.fillStyle = '#D99B08';
+            ctx.beginPath();
+            ctx.roundRect(-14 - legSwing, 10, 7, 14, 3);
+            ctx.roundRect(8 + legSwing, 10, 7, 14, 3);
+            ctx.fill();
+            ctx.stroke();
+
+            // Torso
+            ctx.fillStyle = '#F7B818';
+            ctx.beginPath();
+            ctx.roundRect(-20, -6 - bob, 38, 22, 11);
+            ctx.fill();
+            ctx.stroke();
+
+            // Teal Volunteer Bandana
+            ctx.fillStyle = '#1F8E9D';
+            ctx.beginPath();
+            ctx.moveTo(8, -6 - bob);
+            ctx.lineTo(18, -4 - bob);
+            ctx.lineTo(13, 12 - bob);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Head + Sniffing Tilt
+            ctx.save();
+            ctx.translate(15, -10 - bob);
+            ctx.rotate(d.headTilt * 0.25 + d.sniffIntensity * 0.12);
+
+            // Ear
+            ctx.fillStyle = '#D99B08';
+            ctx.beginPath();
+            ctx.moveTo(-4, -8);
+            ctx.lineTo(-9, -22);
+            ctx.lineTo(3, -12);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Head & Snout
+            ctx.fillStyle = '#F7B818';
+            ctx.beginPath();
+            ctx.moveTo(-8, -12);
+            ctx.lineTo(8, -12);
+            ctx.lineTo(20, -5);
+            ctx.lineTo(20, 4);
+            ctx.lineTo(6, 7);
+            ctx.lineTo(-8, 5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Golden Crown (matching CleverDogs emblem)
+            ctx.fillStyle = '#F7B818';
+            ctx.beginPath();
+            ctx.moveTo(-6, -13);
+            ctx.lineTo(-8, -21);
+            ctx.lineTo(-2, -17);
+            ctx.lineTo(1, -23);
+            ctx.lineTo(4, -17);
+            ctx.lineTo(9, -21);
+            ctx.lineTo(7, -13);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Eye & Nose
+            ctx.fillStyle = '#2D2654';
+            ctx.beginPath();
+            ctx.arc(4, -5, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(20, -3, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+            ctx.restore();
+        }
+
+        function drawConfetti() {
+            for (const c of state.confetti) {
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate(c.rot);
+                ctx.fillStyle = c.color;
+                ctx.strokeStyle = '#2D2654';
+                ctx.lineWidth = 1.2;
+                ctx.fillRect(-c.size * 0.5, -c.size * 0.5, c.size, c.size * 0.65);
+                ctx.strokeRect(-c.size * 0.5, -c.size * 0.5, c.size, c.size * 0.65);
+                ctx.restore();
+            }
+        }
+
+        // --- MAIN UPDATE & RENDER LOOP ---
+        function gameLoop(now) {
+            const dt = Math.min((now - state.lastFrameTime) / 1000, 0.05);
+            state.lastFrameTime = now;
+
+            if (state.screen === 'playing') {
+                // Update elapsed timer
+                state.elapsedSeconds = (now - state.startTime - state.pausedTimeAccum) / 1000;
+                timerDisplay.textContent = `${state.elapsedSeconds.toFixed(1)}s`;
+
+                // Keyboard movement support
+                const keySpeed = 290 * dt;
+                if (state.keys['arrowleft'] || state.keys['a']) state.dog.targetX -= keySpeed;
+                if (state.keys['arrowright'] || state.keys['d']) state.dog.targetX += keySpeed;
+                if (state.keys['arrowup'] || state.keys['w']) state.dog.targetY -= keySpeed;
+                if (state.keys['arrowdown'] || state.keys['s']) state.dog.targetY += keySpeed;
+
+                state.dog.targetX = Math.max(24, Math.min(canvasW - 24, state.dog.targetX));
+                state.dog.targetY = Math.max(36, Math.min(canvasH - 24, state.dog.targetY));
+
+                // Smooth follow toward target position
+                const dx = state.dog.targetX - state.dog.x;
+                const dy = state.dog.targetY - state.dog.y;
+                const distMove = Math.hypot(dx, dy);
+
+                if (distMove > 1.5) {
+                    const moveStep = Math.min(distMove, 440 * dt);
+                    state.dog.x += (dx / distMove) * moveStep;
+                    state.dog.y += (dy / distMove) * moveStep;
+                    state.dog.walkCycle += dt * 15;
+                    if (Math.abs(dx) > 2) {
+                        state.dog.facing = dx > 0 ? 1 : -1;
+                    }
+                }
+
+                // Calculate proximity to hidden target tin
+                const round = ROUNDS[state.roundIndex];
+                const targetProp = round.props.find(p => p.isTarget);
+                const tx = targetProp.x * canvasW;
+                const ty = targetProp.y * canvasH;
+                const distToOdor = Math.hypot(state.dog.x - tx, state.dog.y - ty);
+                const maxRange = Math.min(canvasW, canvasH) * 0.58;
+                const rawIntensity = Math.max(0, Math.min(1, 1 - distToOdor / maxRange));
+                state.dog.sniffIntensity = Math.pow(rawIntensity, 1.35);
+
+                // Animate tail wag speed & head tilt decay
+                const wagSpeed = 5 + state.dog.sniffIntensity * 22;
+                state.dog.wagPhase += dt * wagSpeed;
+                if (state.dog.headTilt > 0) {
+                    state.dog.headTilt = Math.max(0, state.dog.headTilt - dt * 2.2);
+                }
+            }
+
+            // Update confetti particles
+            for (let i = state.confetti.length - 1; i >= 0; i--) {
+                const c = state.confetti[i];
+                c.x += c.vx * dt;
+                c.y += c.vy * dt;
+                c.vy += 380 * dt;
+                c.rot += c.vRot * dt;
+                c.life -= dt;
+                if (c.life <= 0) state.confetti.splice(i, 1);
+            }
+
+            // --- RENDER SCENE ---
+            drawBackgroundFloor();
+
+            const currentRound = ROUNDS[state.roundIndex];
+            if (currentRound) {
+                for (const prop of currentRound.props) {
+                    drawProp(prop);
+                }
+            }
+
+            drawRevealedTin(state.foundTinPos);
+            drawDog();
+            drawConfetti();
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Initialize canvas dimensions and start render loop on load
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            requestAnimationFrame(gameLoop);
+        });
+    </script>
+</body>
+</html>
